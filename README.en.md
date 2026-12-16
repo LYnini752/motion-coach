@@ -28,7 +28,7 @@ python cli.py --doctor
 python app.py
 ```
 
-Open **http://127.0.0.1:7864**, upload a video, choose the sport and dominant side, then click **分析动作** (Analyze motion). Review the annotated video, plots, coverage warnings, and downloadable results. The UI and generated text summary currently use Chinese; this English README does not imply a translated UI.
+Open **http://127.0.0.1:7864** and click **一键看效果** (View demo) for the included 1080p golf clip and real precomputed analysis, without uploading a video or downloading a model. For a fresh analysis, upload a video, choose the sport and dominant side, then click **分析当前片段** (Analyze current clip). Review the annotated video, plots, coverage warnings, and downloadable results. The UI and generated text summary currently use Chinese; this English README does not imply a translated UI.
 
 The first analysis downloads a roughly 5.5 MB model from Google and verifies a pinned SHA-256. Once cached, analysis can run offline; see the dependency-network caveat below.
 
@@ -99,7 +99,11 @@ Project code is MIT. MediaPipe is Apache-2.0; models come from the [official Pos
 
 ## Interface
 
-The black-and-neon-green studio places upload/settings on the left and source/skeleton playback on the right. Result tabs separate observations, angle charts, keyframes, and exports. Loading a new clip clears previous results; successful analysis opens skeleton playback. Charts and skeleton overlays follow the same palette. No unvalidated movement or force score is shown.
+The black-and-neon-green studio starts with a prominent one-click demo. Upload/settings are on the left; side-by-side, original and skeleton views are on the right. In comparison mode, the original is the master: playback, pause, seeking and 0.25× / 0.5× / 1× speed changes are synchronized to the skeleton. Restart pauses both at the beginning. 1× refers to the footage's playback speed; the sample is already slow motion. Comparison stops at the analyzed duration when the source is longer.
+
+Result cards show duration, usable frames, detection coverage and candidate keyframes. Coverage is not a movement score or joint accuracy measurement. Uploading a new clip clears old results. Inputs are locked during analysis and comparison opens on success. View demo restores the sample input, settings and results together, with explicit precomputed-result labeling, so they cannot be mistaken for analysis of an uploaded clip.
+
+Playback logic checks: `node --test tests/viewer.test.cjs` (Node.js 22). With the full Python dependencies installed, `python -m pytest -q` also checks sample switching and clearing results. Lightweight CI with only pytest skips the UI module tests.
 
 ## Included samples
 
